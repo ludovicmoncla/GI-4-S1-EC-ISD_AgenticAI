@@ -6,7 +6,7 @@ Start with either version of notebook 01 to send a question to a language model 
 | --- | --- |
 | [01 — First call with LM Studio](01_first_llm_call_lmstudio.ipynb) | Connect to a local model, send a chat request, and inspect the answer, finish reason, and token usage. |
 | [01 — First call with the Google Gemini API](01_first_llm_call_googleAPI.ipynb) | Run the same exercise through Google's API using an API key loaded from `.env`. |
-| [02 — Tool calling with LM Studio](02_tool_calling.ipynb) | Build a course-search assistant with native tool calling. First search by title, then let the model broaden the search by changing a tool parameter after an empty result. |
+| [02 — Tool calling](02_tool_calling.ipynb) | Build a course-search assistant with native tool calling. First search by title, then let the model broaden the search by changing a tool parameter after an empty result. |
 
 ## Python setup
 
