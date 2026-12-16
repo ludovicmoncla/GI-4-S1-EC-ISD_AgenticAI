@@ -2,7 +2,7 @@
 
 Choose one of the three versions of notebook 01 to send a question to a language model and inspect its reply. To compare local and hosted models, run the same question in more than one version.
 
-Notebook 02 uses LM Studio with a model that supports tool calling. If you used a hosted API for notebook 01, complete the [local setup](#run-a-model-locally-with-lm-studio) before starting notebook 02.
+Notebook 02 uses [Albert](#albert-api-dinum) by default. To use [LM Studio](#run-a-model-locally-with-lm-studio) instead, set `USE_ALBERT = False` in step 2 and choose a local model that supports tool calling.
 
 | Notebook | What you will do |
 | --- | --- |
@@ -27,7 +27,7 @@ Open the notebook and select the kernel from this environment in JupyterLab or V
 
 ## Run a model locally with LM Studio
 
-Use this setup for the LM Studio version of notebook 01 and for notebook 02.
+Use this setup for the LM Studio version of notebook 01 and for running notebook 02 locally.
 
 1. Load a chat model in LM Studio (e.g. `gemma-4-e4b`). For notebook 02, choose a model that supports tool calling.
 2. Start the server on port 1234 from the **Model Server** tab.
