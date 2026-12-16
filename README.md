@@ -187,25 +187,9 @@ agent must stop after three consecutive invalid actions.
 
 ## 5. LLM Access
 
-Your system must support at least one of the following options:
-
-### 5.1. LM Studio
-
-[LM Studio](https://lmstudio.ai/docs/developer/core/server) can serve a local
-model through an OpenAI-compatible HTTP API. Its default local base URL is
-`http://localhost:1234/v1`.
-
-### 5.2. Ollama
-
-[Ollama](https://docs.ollama.com/api/openai-compatibility) can also serve local
-models through an OpenAI-compatible endpoint. Its default local base URL is
-`http://localhost:11434/v1`.
-
-### 5.3. Google Gemini API
-
-You may use the [Google Gemini API](https://aistudio.google.com/docs/get-started)
-with the official `google-genai` package. Store the API key in an environment
-variable or a local `.env` file excluded from version control.
+Your system must support at least one of the options below. Work through the
+[learning notebooks](notebooks/) in numerical order before implementing the
+full project. For notebook 01, choose the version for your provider.
 
 Your provider-specific code must be isolated behind a small common interface so
 that changing provider does not change the agent loop or experiment code. A
@@ -216,12 +200,40 @@ For reproducibility, record the provider, exact model identifier, temperature,
 prompt, and any relevant generation parameters. Do not assume that two runs of
 an LLM are identical, even when the temperature is zero.
 
-### 5.4. Learning notebooks
+### 5.1. Run a model locally
 
-Minimal running examples are provided in the [`notebooks/`](notebooks/)
-directory. They cover data loading and ML baselines, a first LM Studio request,
-native function calling, and a small end-to-end agentic search. Read and execute
-them in numerical order before implementing the complete project architecture.
+#### LM Studio
+
+[LM Studio](https://lmstudio.ai/docs/developer/core/server) can serve a local
+model through an OpenAI-compatible HTTP API. Its default local base URL is
+`http://localhost:1234/v1`. Try the [LM Studio notebook](notebooks/01_first_llm_call_lmstudio.ipynb).
+
+#### Ollama
+
+[Ollama](https://docs.ollama.com/api/openai-compatibility) can also serve local
+models through an OpenAI-compatible endpoint. Its default local base URL is
+`http://localhost:11434/v1`.
+
+### 5.2. Use a hosted API
+
+If you don't already have a `.env` file at the repository root, copy
+[`.env.example`](.env.example) to `.env`. Set the key for your chosen provider
+and keep `.env` out of version control.
+
+#### Albert API (DINUM)
+
+Your teacher will give you an Albert API key. Set `ALBERT_API_KEY` in `.env`
+and follow the [Albert notebook](notebooks/01_first_llm_call_albertAPI.ipynb)
+to send your first request with the OpenAI Python client. The base URL is
+`https://albert.api.etalab.gouv.fr/v1`. See the
+[available models and usage limits](https://ia.numerique.gouv.fr/outils-ia/albert-api/tarifs-et-limites/).
+
+#### Google Gemini API
+
+Set `GEMINI_API_KEY` in `.env`. The
+[Gemini notebook](notebooks/01_first_llm_call_googleAPI.ipynb) uses the OpenAI
+Python client. You can also use the official `google-genai` package with the
+[Google Gemini API](https://aistudio.google.com/docs/get-started).
 
 ## 6. Guided Roadmap
 
